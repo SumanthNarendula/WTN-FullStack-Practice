@@ -1,0 +1,20 @@
+{
+  "name": "01-react-setup",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Exercise 01: React.js Setup, Vite Project Structure, JSX Expressions, Conditionals, Lists, and Styling",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  }
+}

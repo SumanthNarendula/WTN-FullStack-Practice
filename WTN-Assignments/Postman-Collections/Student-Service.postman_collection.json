@@ -1,0 +1,1186 @@
+{
+  "info": {
+    "name": "WTN - Student Service",
+    "description": "Full CRUD, custom query endpoints, pagination/sorting, and validation/error scenarios (400, 404, 409) for Student Service (port 8081 or monolith 8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CRUD Operations",
+      "item": [
+        {
+          "name": "Get All Students",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response is an array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students"
+              ]
+            },
+            "description": "Retrieves all students."
+          },
+          "response": [
+            {
+              "name": "200 OK - Students List",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"studentName\": \"Aarav Sharma\",\n    \"department\": \"Computer Science\",\n    \"email\": \"aarav.sharma@wtn.edu\",\n    \"marks\": 92\n  },\n  {\n    \"id\": 2,\n    \"studentName\": \"Diya Patel\",\n    \"department\": \"Information Technology\",\n    \"email\": \"diya.patel@wtn.edu\",\n    \"marks\": 85.5\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Student By ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Student has canonical fields', () => {",
+                  "  const s = pm.response.json();",
+                  "  pm.expect(s).to.include.all.keys('id', 'studentName', 'department', 'email', 'marks');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students/{{studentId}}",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{studentId}}"
+              ]
+            },
+            "description": "Retrieves a single student by ID."
+          },
+          "response": [
+            {
+              "name": "200 OK - Student Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students/{{studentId}}",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "{{studentId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"studentName\": \"Aarav Sharma\",\n  \"department\": \"Computer Science\",\n  \"email\": \"aarav.sharma@wtn.edu\",\n  \"marks\": 92\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Created student returns generated id', () => {",
+                  "  const s = pm.response.json();",
+                  "  pm.expect(s.id).to.be.a('number');",
+                  "  pm.environment.set('studentId', String(s.id));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students"
+              ]
+            },
+            "description": "Creates a new student and saves its ID to {{studentId}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Siddharth Rao\",\n  \"department\": \"Computer Science\",\n  \"email\": \"siddharth.rao@wtn.edu\",\n  \"marks\": 86\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"studentName\": \"Siddharth Rao\",\n  \"department\": \"Computer Science\",\n  \"email\": \"siddharth.rao@wtn.edu\",\n  \"marks\": 86\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 11,\n  \"studentName\": \"Siddharth Rao\",\n  \"department\": \"Computer Science\",\n  \"email\": \"siddharth.rao@wtn.edu\",\n  \"marks\": 86\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Updated marks persisted', () => pm.expect(pm.response.json().marks).to.eql(91));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students/{{studentId}}",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{studentId}}"
+              ]
+            },
+            "description": "Updates an existing student record.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Siddharth Rao\",\n  \"department\": \"Computer Science\",\n  \"email\": \"siddharth.rao@wtn.edu\",\n  \"marks\": 91\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK - Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students/{{studentId}}",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "{{studentId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"studentName\": \"Siddharth Rao\",\n  \"department\": \"Computer Science\",\n  \"email\": \"siddharth.rao@wtn.edu\",\n  \"marks\": 91\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 11,\n  \"studentName\": \"Siddharth Rao\",\n  \"department\": \"Computer Science\",\n  \"email\": \"siddharth.rao@wtn.edu\",\n  \"marks\": 91\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 or 204', () => pm.expect([200, 204]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students/{{studentId}}",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{studentId}}"
+              ]
+            },
+            "description": "Deletes a student by ID."
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students/{{studentId}}",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "{{studentId}}"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Custom Queries & Pagination",
+      "item": [
+        {
+          "name": "Filter Students by Department",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('All items match department', () => {",
+                  "  const target = pm.environment.get('department').toLowerCase();",
+                  "  pm.response.json().forEach(s => pm.expect(s.department.toLowerCase()).to.eql(target));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students/department/{{department}}",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "department",
+                "{{department}}"
+              ]
+            },
+            "description": "Returns all students belonging to the given department."
+          },
+          "response": [
+            {
+              "name": "200 OK - Filtered by Department",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students/department/{{department}}",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "department",
+                    "{{department}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"studentName\": \"Aarav Sharma\",\n    \"department\": \"Computer Science\",\n    \"email\": \"aarav.sharma@wtn.edu\",\n    \"marks\": 92\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Search Students by Name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Results contain matching name', () => pm.expect(pm.response.json().length).to.be.greaterThan(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students/search?name=Aarav",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Aarav"
+                }
+              ]
+            },
+            "description": "Case-insensitive partial name search."
+          },
+          "response": [
+            {
+              "name": "200 OK - Search Results",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students/search?name=Aarav",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "name",
+                      "value": "Aarav"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"studentName\": \"Aarav Sharma\",\n    \"department\": \"Computer Science\",\n    \"email\": \"aarav.sharma@wtn.edu\",\n    \"marks\": 92\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Students with Marks Greater Than Threshold",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('All returned students have marks > 80', () => {",
+                  "  pm.response.json().forEach(s => pm.expect(s.marks).to.be.above(80));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students/marks/greater-than/80",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "marks",
+                "greater-than",
+                "80"
+              ]
+            },
+            "description": "Returns students scoring strictly greater than 80."
+          },
+          "response": [
+            {
+              "name": "200 OK - Marks > 80",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students/marks/greater-than/80",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "marks",
+                    "greater-than",
+                    "80"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 6,\n    \"studentName\": \"Meera Nair\",\n    \"department\": \"Computer Science\",\n    \"email\": \"meera.nair@wtn.edu\",\n    \"marks\": 96.5\n  },\n  {\n    \"id\": 1,\n    \"studentName\": \"Aarav Sharma\",\n    \"department\": \"Computer Science\",\n    \"email\": \"aarav.sharma@wtn.edu\",\n    \"marks\": 92\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Students Paged & Sorted",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Pagination metadata present', () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.include.all.keys('content', 'totalElements', 'totalPages', 'size', 'number');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students/paged?page=0&size=5&sortBy=marks&direction=desc",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "paged"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "marks"
+                },
+                {
+                  "key": "direction",
+                  "value": "desc"
+                }
+              ]
+            },
+            "description": "Paginated and sorted listing using Spring Data Page response."
+          },
+          "response": [
+            {
+              "name": "200 OK - Page 0",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students/paged?page=0&size=5&sortBy=marks&direction=desc",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "paged"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "5"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "marks"
+                    },
+                    {
+                      "key": "direction",
+                      "value": "desc"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 6,\n      \"studentName\": \"Meera Nair\",\n      \"department\": \"Computer Science\",\n      \"email\": \"meera.nair@wtn.edu\",\n      \"marks\": 96.5\n    },\n    {\n      \"id\": 1,\n      \"studentName\": \"Aarav Sharma\",\n      \"department\": \"Computer Science\",\n      \"email\": \"aarav.sharma@wtn.edu\",\n      \"marks\": 92\n    }\n  ],\n  \"number\": 0,\n  \"size\": 5,\n  \"totalElements\": 10,\n  \"totalPages\": 2\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Error & Validation Scenarios",
+      "item": [
+        {
+          "name": "400 Validation Error - Missing Required Fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Error payload contains message or errors', () => {",
+                  "  const b = pm.response.json();",
+                  "  pm.expect(b.status).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students"
+              ]
+            },
+            "description": "Triggers Bean Validation failure (blank studentName & invalid email).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"\",\n  \"department\": \"\",\n  \"email\": \"not-an-email\",\n  \"marks\": 75\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "400 Bad Request - Validation Failed",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"studentName\": \"\",\n  \"department\": \"\",\n  \"email\": \"not-an-email\",\n  \"marks\": 75\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-23T10:30:00Z\",\n  \"status\": 400,\n  \"error\": \"Validation Failed\",\n  \"errors\": {\n    \"studentName\": \"Student name is required\",\n    \"department\": \"Department is required\",\n    \"email\": \"Email must be valid\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "400 Validation Error - Invalid Marks (>100)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Mentions marks constraint', () => pm.expect(pm.response.text().toLowerCase()).to.include('marks'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students"
+              ]
+            },
+            "description": "Marks outside the canonical 0-100 range must return 400.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Invalid Score\",\n  \"department\": \"Computer Science\",\n  \"email\": \"invalid.score@wtn.edu\",\n  \"marks\": 135\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "400 Bad Request - Invalid Marks",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"studentName\": \"Invalid Score\",\n  \"department\": \"Computer Science\",\n  \"email\": \"invalid.score@wtn.edu\",\n  \"marks\": 135\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-23T10:31:00Z\",\n  \"status\": 400,\n  \"error\": \"Validation Failed\",\n  \"errors\": {\n    \"marks\": \"Marks must be between 0 and 100\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "404 Not Found - Non-existent Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students/9999",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "9999"
+              ]
+            },
+            "description": "Fetches a missing student ID to verify global exception handler."
+          },
+          "response": [
+            {
+              "name": "404 Not Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students/9999",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "9999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-23T10:32:00Z\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Student not found with id: 9999\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "409 Conflict - Duplicate Email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Mentions duplicate email', () => pm.expect(pm.response.text().toLowerCase()).to.include('email'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students"
+              ]
+            },
+            "description": "Attempts to create a student with an already registered email.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Aarav Clone\",\n  \"department\": \"Computer Science\",\n  \"email\": \"aarav.sharma@wtn.edu\",\n  \"marks\": 70\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "409 Conflict - Duplicate Email",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"studentName\": \"Aarav Clone\",\n  \"department\": \"Computer Science\",\n  \"email\": \"aarav.sharma@wtn.edu\",\n  \"marks\": 70\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"timestamp\": \"2026-12-23T10:33:00Z\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"message\": \"Student with email 'aarav.sharma@wtn.edu' already exists\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

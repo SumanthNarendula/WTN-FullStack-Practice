@@ -1,0 +1,20 @@
+
+<a class="back" routerLink="/students">&larr; Back to list</a>
+
+@if (loading) {
+  <p class="info">Loading student...</p>
+} @else if (error) {
+  <p class="error">{{ error }}</p>
+} @else if (student) {
+  <section class="card">
+    <h2>{{ student.studentName }}</h2>
+    <p><strong>ID:</strong> {{ student.id }}</p>
+    <p><strong>Department:</strong> {{ student.department }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Marks:</strong> {{ student.marks }}</p>
+    <div class="actions">
+      <button class="btn danger" type="button" (click)="delete()">Delete Student</button>
+      <button class="btn secondary" type="button" (click)="back()">Back</button>
+    </div>
+  </section>
+}

@@ -1,0 +1,21 @@
+{
+  "name": "08-react-router",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Exercise 08: React Router v6 with Protected Routes, Nested Routes, Dynamic Params, NavLink & 404",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,203 @@
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div>
+      <h1>{{ title }}</h1>
+      <p>
+        Exercise 03 &bull; <code>&#64;if/&#64;for/&#64;switch</code>, <code>*ngIf/*ngFor/*ngSwitch</code>,
+        <code>[ngClass]</code>, <code>[ngStyle]</code> &amp; Built-In / Custom Pipes
+      </p>
+    </div>
+
+    <div class="mode-toggle" role="group" aria-label="Control flow syntax toggle">
+      <button
+        type="button"
+        [class.active]="viewMode === 'modern'"
+        (click)="viewMode = 'modern'"
+      >
+        Modern (&#64;if / &#64;for / &#64;switch)
+      </button>
+      <button
+        type="button"
+        [class.active]="viewMode === 'classic'"
+        (click)="viewMode = 'classic'"
+      >
+        Classic (*ngIf / *ngFor / *ngSwitch)
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container main-area">
+  <section class="card controls-card">
+    <div class="control-group search-group">
+      <label for="search">Search Students (<code>filterStudents</code> pipe)</label>
+      <input
+        id="search"
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Filter by name, email, or department..."
+      />
+    </div>
+
+    <div class="control-group">
+      <label for="deptFilter">Department</label>
+      <select id="deptFilter" [(ngModel)]="selectedDepartment">
+        @for (dept of departments; track dept) {
+          <option [value]="dept">{{ dept }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="statusFilter">Status</label>
+      <select id="statusFilter" [(ngModel)]="statusFilter">
+        <option value="all">All</option>
+        <option value="active">Active Only</option>
+        <option value="inactive">Inactive Only</option>
+      </select>
+    </div>
+
+    <div class="control-actions">
+      <button type="button" class="btn secondary" (click)="clearFilters()">Reset Filters</button>
+      <button type="button" class="btn outline" (click)="showDetailsBanner = !showDetailsBanner">
+        {{ showDetailsBanner ? 'Hide' : 'Show' }} Legend
+      </button>
+    </div>
+  </section>
+
+  <!-- Modern Control Flow Banner -->
+  @if (showDetailsBanner) {
+    <section class="legend-banner">
+      <span><strong>Active Syntax:</strong> {{ viewMode === 'modern' ? 'Angular 17+ Built-In Control Flow' : 'Classic Structural Directives (CommonModule)' }}</span>
+      <span><strong>Built-in Pipes:</strong> <code>uppercase</code>, <code>lowercase</code>, <code>date</code>, <code>currency</code>, <code>number</code></span>
+      <span><strong>Custom Pipes:</strong> <code>filterStudents</code>, <code>grade</code></span>
+    </section>
+  }
+
+  <!-- MODERN CONTROL FLOW VIEW (&#64;if, &#64;for, &#64;switch) -->
+  @if (viewMode === 'modern') {
+    <section class="card table-card">
+      <div class="section-head">
+        <h2>Student Table &mdash; Modern Control Flow (<code>&#64;for</code> / <code>&#64;switch</code>)</h2>
+        <span class="count-pill">
+          {{ (students | filterStudents:searchTerm:selectedDepartment:statusFilter).length }} shown
+        </span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student (<code>uppercase</code>)</th>
+              <th>Department</th>
+              <th>Email (<code>lowercase</code>)</th>
+              <th>Enrolled (<code>date</code>)</th>
+              <th>GPA (<code>number</code>)</th>
+              <th>Tuition (<code>currency</code>)</th>
+              <th>Marks (<code>[ngStyle]</code>)</th>
+              <th>Grade (<code>grade</code>)</th>
+              <th>Tier (<code>&#64;switch</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (student of students | filterStudents:searchTerm:selectedDepartment:statusFilter; track student.id) {
+              <tr [ngClass]="getRowClasses(student)">
+                <td>
+                  <strong>{{ student.studentName | uppercase }}</strong>
+                  @if (!student.active) {
+                    <span class="inactive-tag">Inactive</span>
+                  }
+                </td>
+                <td>{{ student.department }}</td>
+                <td class="muted">{{ student.email | lowercase }}</td>
+                <td>{{ student.enrolledDate | date:'mediumDate' }}</td>
+                <td>{{ student.gpa | number:'1.2-2' }}</td>
+                <td>{{ student.tuitionFee | currency:'INR':'symbol':'1.0-0' }}</td>
+                <td>
+                  <span class="score-pill" [ngStyle]="getScoreStyles(student.marks)">
+                    {{ student.marks }}%
+                  </span>
+                </td>
+                <td>{{ student.marks | grade:true }}</td>
+                <td>
+                  @switch (getPerformanceTier(student.marks)) {
+                    @case ('top') {
+                      <span class="tier top">Honor Roll</span>
+                    }
+                    @case ('mid') {
+                      <span class="tier mid">On Track</span>
+                    }
+                    @default {
+                      <span class="tier low">Support Needed</span>
+                    }
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="9" class="empty-state">
+                  No students match your current filter criteria.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <!-- CLASSIC STRUCTURAL DIRECTIVES VIEW (*ngIf, *ngFor, *ngSwitch) -->
+  <section class="card table-card" *ngIf="viewMode === 'classic'">
+    <div class="section-head">
+      <h2>Student Cards &mdash; Classic Directives (<code>*ngIf</code> / <code>*ngFor</code> / <code>*ngSwitch</code>)</h2>
+      <span class="count-pill">
+        {{ (students | filterStudents:searchTerm:selectedDepartment:statusFilter).length }} shown
+      </span>
+    </div>
+
+    <div
+      class="card-grid"
+      *ngIf="(students | filterStudents:searchTerm:selectedDepartment:statusFilter) as filtered"
+    >
+      <article
+        class="student-tile"
+        *ngFor="let student of filtered; trackBy: trackById"
+        [ngClass]="getRowClasses(student)"
+      >
+        <div class="tile-top">
+          <div>
+            <h3>{{ student.studentName | uppercase }}</h3>
+            <p>{{ student.department }}</p>
+          </div>
+          <span class="score-pill" [ngStyle]="getScoreStyles(student.marks)">
+            {{ student.marks }}%
+          </span>
+        </div>
+
+        <p class="tile-email">{{ student.email | lowercase }}</p>
+
+        <div class="tile-meta">
+          <span><strong>GPA:</strong> {{ student.gpa | number:'1.2-2' }}</span>
+          <span><strong>Fee:</strong> {{ student.tuitionFee | currency:'INR':'symbol':'1.0-0' }}</span>
+          <span><strong>Joined:</strong> {{ student.enrolledDate | date:'dd MMM yyyy' }}</span>
+          <span><strong>Grade:</strong> {{ student.marks | grade:true }}</span>
+        </div>
+
+        <div class="tile-footer" [ngSwitch]="getPerformanceTier(student.marks)">
+          <span class="tier top" *ngSwitchCase="'top'">Honor Roll</span>
+          <span class="tier mid" *ngSwitchCase="'mid'">On Track</span>
+          <span class="tier low" *ngSwitchDefault>Support Needed</span>
+
+          <span class="status-dot" *ngIf="student.active; else inactiveLabel">Active</span>
+          <ng-template #inactiveLabel>
+            <span class="inactive-tag">Inactive</span>
+          </ng-template>
+        </div>
+      </article>
+
+      <div class="empty-state full-span" *ngIf="filtered.length === 0">
+        No students match your current filter criteria.
+      </div>
+    </div>
+  </section>
+</main>

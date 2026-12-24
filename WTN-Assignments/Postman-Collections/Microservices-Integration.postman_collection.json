@@ -1,0 +1,580 @@
+{
+  "info": {
+    "name": "WTN - Microservices Integration Flow",
+    "description": "End-to-end integration test suite: Eureka health -> Create Student -> Verify Kafka/Marks -> Fetch Course -> Circuit Breaker Fallback -> Update -> Delete.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Check Eureka Registered Services",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Eureka is UP (200)', () => pm.response.to.have.status(200));",
+              "pm.test('Applications node present', () => pm.expect(pm.response.json()).to.have.property('applications'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{eurekaUrl}}/eureka/apps",
+          "host": [
+            "{{eurekaUrl}}"
+          ],
+          "path": [
+            "eureka",
+            "apps"
+          ]
+        },
+        "description": "Verifies that Student, Course, Marks, and API Gateway services are registered with Eureka (port 8761)."
+      },
+      "response": [
+        {
+          "name": "200 OK - Eureka Apps",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaUrl}}/eureka/apps",
+              "host": [
+                "{{eurekaUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"applications\": {\n    \"application\": [\n      {\n        \"name\": \"STUDENT-SERVICE\",\n        \"instance\": [\n          {\n            \"status\": \"UP\",\n            \"port\": {\n              \"$\": 8081\n            }\n          }\n        ]\n      },\n      {\n        \"name\": \"COURSE-SERVICE\",\n        \"instance\": [\n          {\n            \"status\": \"UP\",\n            \"port\": {\n              \"$\": 8082\n            }\n          }\n        ]\n      },\n      {\n        \"name\": \"MARKS-SERVICE\",\n        \"instance\": [\n          {\n            \"status\": \"UP\",\n            \"port\": {\n              \"$\": 8083\n            }\n          }\n        ]\n      },\n      {\n        \"name\": \"API-GATEWAY\",\n        \"instance\": [\n          {\n            \"status\": \"UP\",\n            \"port\": {\n              \"$\": 8080\n            }\n          }\n        ]\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Create Student via Gateway (Triggers Kafka Event)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Student created (201)', () => pm.response.to.have.status(201));",
+              "pm.test('Store studentId for flow', () => pm.environment.set('studentId', String(pm.response.json().id)));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{gatewayUrl}}/api/students",
+          "host": [
+            "{{gatewayUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        },
+        "description": "Creates a student through the API Gateway; Student Service publishes a student-created Kafka event.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Integration Tester\",\n  \"department\": \"Computer Science\",\n  \"email\": \"integration.tester@wtn.edu\",\n  \"marks\": 84\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/students",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Integration Tester\",\n  \"department\": \"Computer Science\",\n  \"email\": \"integration.tester@wtn.edu\",\n  \"marks\": 84\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 12,\n  \"studentName\": \"Integration Tester\",\n  \"department\": \"Computer Science\",\n  \"email\": \"integration.tester@wtn.edu\",\n  \"marks\": 84\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Verify Marks / Kafka Consumer Record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Marks endpoint reachable (200)', () => pm.response.to.have.status(200));",
+              "pm.test('Response is an array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{gatewayUrl}}/api/marks/student/{{studentId}}",
+          "host": [
+            "{{gatewayUrl}}"
+          ],
+          "path": [
+            "api",
+            "marks",
+            "student",
+            "{{studentId}}"
+          ]
+        },
+        "description": "Verifies Marks Service received the Kafka event or holds marks for the newly created student."
+      },
+      "response": [
+        {
+          "name": "200 OK - Initial Marks Record",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/marks/student/{{studentId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks",
+                "student",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": 8,\n    \"studentId\": 12,\n    \"courseId\": 1,\n    \"examType\": \"FINAL\",\n    \"marksObtained\": 84,\n    \"maxMarks\": 100,\n    \"remarks\": \"Auto-initialized from Kafka event\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "4. Fetch Course Details via Gateway",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Course fetched (200)', () => pm.response.to.have.status(200));",
+              "pm.test('Course code present', () => pm.expect(pm.response.json()).to.have.property('courseCode'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{gatewayUrl}}/api/courses/{{courseId}}",
+          "host": [
+            "{{gatewayUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "{{courseId}}"
+          ]
+        },
+        "description": "Verifies Course Service is reachable through the API Gateway."
+      },
+      "response": [
+        {
+          "name": "200 OK - Course",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/courses/{{courseId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"courseCode\": \"CS401\",\n  \"courseName\": \"Full-Stack Web Engineering\",\n  \"department\": \"Computer Science\",\n  \"credits\": 4,\n  \"instructor\": \"Prof. Arvind Kumar\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. Circuit Breaker Fallback Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Graceful response or fallback (200 or 503)', () => pm.expect([200, 503]).to.include(pm.response.code));",
+              "pm.test('Response time under 3000ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{gatewayUrl}}/api/students/{{studentId}}",
+          "host": [
+            "{{gatewayUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{studentId}}"
+          ]
+        },
+        "description": "Stop Course/Marks service temporarily to verify Resilience4j fallback returns graceful degraded JSON (200 or 503) instead of hanging."
+      },
+      "response": [
+        {
+          "name": "503 Service Unavailable - Circuit Breaker Fallback",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/students/{{studentId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "status": "Service Unavailable",
+          "code": 503,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"status\": 503,\n  \"error\": \"Service Fallback\",\n  \"message\": \"Downstream service is temporarily unavailable. Please try again shortly.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. Update Student via Gateway",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Student updated (200)', () => pm.response.to.have.status(200));",
+              "pm.test('Marks updated to 90', () => pm.expect(pm.response.json().marks).to.eql(90));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{gatewayUrl}}/api/students/{{studentId}}",
+          "host": [
+            "{{gatewayUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{studentId}}"
+          ]
+        },
+        "description": "Updates the test student's marks after verifying downstream integration.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Integration Tester\",\n  \"department\": \"Computer Science\",\n  \"email\": \"integration.tester@wtn.edu\",\n  \"marks\": 90\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Updated",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/students/{{studentId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{studentId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Integration Tester\",\n  \"department\": \"Computer Science\",\n  \"email\": \"integration.tester@wtn.edu\",\n  \"marks\": 90\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 12,\n  \"studentName\": \"Integration Tester\",\n  \"department\": \"Computer Science\",\n  \"email\": \"integration.tester@wtn.edu\",\n  \"marks\": 90\n}"
+        }
+      ]
+    },
+    {
+      "name": "7. Delete Test Student (Cleanup)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Student deleted (200 or 204)', () => pm.expect([200, 204]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{gatewayUrl}}/api/students/{{studentId}}",
+          "host": [
+            "{{gatewayUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{studentId}}"
+          ]
+        },
+        "description": "Removes the temporary integration-test student to keep the database clean."
+      },
+      "response": [
+        {
+          "name": "204 No Content",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/students/{{studentId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "status": "No Content",
+          "code": 204,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": ""
+        }
+      ]
+    }
+  ]
+}

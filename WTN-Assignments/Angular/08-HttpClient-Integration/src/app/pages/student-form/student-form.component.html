@@ -1,0 +1,43 @@
+
+<h2>Add Student</h2>
+<p class="hint">Submits a POST request to <code>/api/students</code>.</p>
+
+@if (error) {
+  <p class="error">{{ error }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <label>
+    Name
+    <input formControlName="studentName" placeholder="Aarav Sharma" />
+    @if (form.controls['studentName'].touched && form.controls['studentName'].invalid) {
+      <small class="field-error">Name is required (min 3 characters).</small>
+    }
+  </label>
+  <label>
+    Email
+    <input formControlName="email" type="email" placeholder="aarav@wtn.edu" />
+    @if (form.controls['email'].touched && form.controls['email'].invalid) {
+      <small class="field-error">Enter a valid email address.</small>
+    }
+  </label>
+  <label>
+    Department
+    <select formControlName="department">
+      <option>CSE</option>
+      <option>ECE</option>
+      <option>IT</option>
+    </select>
+  </label>
+  <label>
+    Marks (0-100)
+    <input formControlName="marks" type="number" />
+    @if (form.controls['marks'].touched && form.controls['marks'].invalid) {
+      <small class="field-error">Marks must be between 0 and 100.</small>
+    }
+  </label>
+  <div class="actions">
+    <button class="btn" type="submit" [disabled]="saving">{{ saving ? 'Saving...' : 'Save Student' }}</button>
+    <a class="btn secondary" routerLink="/students">Cancel</a>
+  </div>
+</form>

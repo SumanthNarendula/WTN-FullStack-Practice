@@ -1,0 +1,608 @@
+{
+  "info": {
+    "name": "WTN - Marks Service",
+    "description": "CRUD endpoints, lookup by studentId, and validation error scenario for Marks Service (port 8083).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Marks",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response is array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{marksServiceUrl}}/api/marks",
+          "host": [
+            "{{marksServiceUrl}}"
+          ],
+          "path": [
+            "api",
+            "marks"
+          ]
+        },
+        "description": "Returns all marks records."
+      },
+      "response": [
+        {
+          "name": "200 OK - Marks List",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{marksServiceUrl}}/api/marks",
+              "host": [
+                "{{marksServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": 1,\n    \"studentId\": 1,\n    \"courseId\": 1,\n    \"examType\": \"FINAL\",\n    \"marksObtained\": 94,\n    \"maxMarks\": 100,\n    \"remarks\": \"Excellent project\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Get Marks By ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Has studentId and marksObtained', () => pm.expect(pm.response.json()).to.include.all.keys('id', 'studentId', 'courseId', 'marksObtained'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{marksServiceUrl}}/api/marks/{{marksId}}",
+          "host": [
+            "{{marksServiceUrl}}"
+          ],
+          "path": [
+            "api",
+            "marks",
+            "{{marksId}}"
+          ]
+        },
+        "description": "Returns a single marks entry by ID."
+      },
+      "response": [
+        {
+          "name": "200 OK - Marks Found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{marksServiceUrl}}/api/marks/{{marksId}}",
+              "host": [
+                "{{marksServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks",
+                "{{marksId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"examType\": \"FINAL\",\n  \"marksObtained\": 94,\n  \"maxMarks\": 100,\n  \"remarks\": \"Excellent project\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Marks By Student ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Every item matches studentId', () => {",
+              "  const sid = Number(pm.environment.get('studentId'));",
+              "  pm.response.json().forEach(m => pm.expect(m.studentId).to.eql(sid));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{marksServiceUrl}}/api/marks/student/{{studentId}}",
+          "host": [
+            "{{marksServiceUrl}}"
+          ],
+          "path": [
+            "api",
+            "marks",
+            "student",
+            "{{studentId}}"
+          ]
+        },
+        "description": "Returns all marks entries recorded for a specific student."
+      },
+      "response": [
+        {
+          "name": "200 OK - Student Marks",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{marksServiceUrl}}/api/marks/student/{{studentId}}",
+              "host": [
+                "{{marksServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks",
+                "student",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": 1,\n    \"studentId\": 1,\n    \"courseId\": 1,\n    \"examType\": \"FINAL\",\n    \"marksObtained\": 94,\n    \"maxMarks\": 100,\n    \"remarks\": \"Excellent project\"\n  },\n  {\n    \"id\": 2,\n    \"studentId\": 1,\n    \"courseId\": 2,\n    \"examType\": \"FINAL\",\n    \"marksObtained\": 90,\n    \"maxMarks\": 100,\n    \"remarks\": \"Strong design\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Create Marks Entry",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201', () => pm.response.to.have.status(201));",
+              "pm.test('Save created marksId', () => pm.environment.set('marksId', String(pm.response.json().id)));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{marksServiceUrl}}/api/marks",
+          "host": [
+            "{{marksServiceUrl}}"
+          ],
+          "path": [
+            "api",
+            "marks"
+          ]
+        },
+        "description": "Records marks for a student and course.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 3,\n  \"examType\": \"MIDTERM\",\n  \"marksObtained\": 88,\n  \"maxMarks\": 100,\n  \"remarks\": \"Well-structured SQL queries\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{marksServiceUrl}}/api/marks",
+              "host": [
+                "{{marksServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 3,\n  \"examType\": \"MIDTERM\",\n  \"marksObtained\": 88,\n  \"maxMarks\": 100,\n  \"remarks\": \"Well-structured SQL queries\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 7,\n  \"studentId\": 1,\n  \"courseId\": 3,\n  \"examType\": \"MIDTERM\",\n  \"marksObtained\": 88,\n  \"maxMarks\": 100,\n  \"remarks\": \"Well-structured SQL queries\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update Marks Entry",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Updated marks reflected', () => pm.expect(pm.response.json().marksObtained).to.eql(91));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{marksServiceUrl}}/api/marks/{{marksId}}",
+          "host": [
+            "{{marksServiceUrl}}"
+          ],
+          "path": [
+            "api",
+            "marks",
+            "{{marksId}}"
+          ]
+        },
+        "description": "Updates an existing marks entry.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 3,\n  \"examType\": \"MIDTERM\",\n  \"marksObtained\": 91,\n  \"maxMarks\": 100,\n  \"remarks\": \"Re-evaluated score\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Updated",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{marksServiceUrl}}/api/marks/{{marksId}}",
+              "host": [
+                "{{marksServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks",
+                "{{marksId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 3,\n  \"examType\": \"MIDTERM\",\n  \"marksObtained\": 91,\n  \"maxMarks\": 100,\n  \"remarks\": \"Re-evaluated score\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 7,\n  \"studentId\": 1,\n  \"courseId\": 3,\n  \"examType\": \"MIDTERM\",\n  \"marksObtained\": 91,\n  \"maxMarks\": 100,\n  \"remarks\": \"Re-evaluated score\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete Marks Entry",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 or 204', () => pm.expect([200, 204]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{marksServiceUrl}}/api/marks/{{marksId}}",
+          "host": [
+            "{{marksServiceUrl}}"
+          ],
+          "path": [
+            "api",
+            "marks",
+            "{{marksId}}"
+          ]
+        },
+        "description": "Deletes a marks record by ID."
+      },
+      "response": [
+        {
+          "name": "204 No Content",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{marksServiceUrl}}/api/marks/{{marksId}}",
+              "host": [
+                "{{marksServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks",
+                "{{marksId}}"
+              ]
+            }
+          },
+          "status": "No Content",
+          "code": 204,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "400 Validation Error - Marks Out of Range",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{marksServiceUrl}}/api/marks",
+          "host": [
+            "{{marksServiceUrl}}"
+          ],
+          "path": [
+            "api",
+            "marks"
+          ]
+        },
+        "description": "Validates that marksObtained must be between 0 and 100.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"examType\": \"FINAL\",\n  \"marksObtained\": -5,\n  \"maxMarks\": 100\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "400 Bad Request - Invalid Marks",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{marksServiceUrl}}/api/marks",
+              "host": [
+                "{{marksServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"examType\": \"FINAL\",\n  \"marksObtained\": -5,\n  \"maxMarks\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-23T10:36:00Z\",\n  \"status\": 400,\n  \"error\": \"Validation Failed\",\n  \"errors\": {\n    \"marksObtained\": \"Marks must be between 0 and 100\"\n  }\n}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-badge">NG19</span>
+      <div>
+        <h1 class="brand-title">{{ title }}</h1>
+        <p class="brand-subtitle">Exercise 01 &bull; Standalone Component Architecture</p>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <button
+        type="button"
+        class="nav-btn"
+        [class.active]="activeSection === 'home'"
+        (click)="selectSection('home')"
+      >
+        Home &amp; Structure
+      </button>
+      <button
+        type="button"
+        class="nav-btn"
+        [class.active]="activeSection === 'student'"
+        (click)="selectSection('student')"
+      >
+        Student Overview
+      </button>
+    </nav>
+  </div>
+</header>

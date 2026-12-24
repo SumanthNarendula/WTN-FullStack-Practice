@@ -1,0 +1,8 @@
+
+.header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.header h1 { margin: 0 0 4px; font-size: 24px; }
+.hint { margin: 0; color: #5b6b7f; }
+.table-card { padding: 16px; }
+.filter { width: 320px; margin-bottom: 12px; }
+.info { padding: 12px; background: #eef2ff; border-radius: 8px; }
+.error { padding: 12px; background: #fdecec; color: #9b1c1c; border-radius: 8px; }

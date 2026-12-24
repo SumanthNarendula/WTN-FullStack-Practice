@@ -1,0 +1,19 @@
+{
+  "name": "wtn-ts-01-setup-basics",
+  "version": "1.0.0",
+  "description": "TypeScript Exercise 01: Environment setup, tsconfig basics, variables, and template literals",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "node --experimental-strip-types src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["typescript", "wtn", "basics", "setup"],
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "@types/node": "^22.10.0"
+  }
+}

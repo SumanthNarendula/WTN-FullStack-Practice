@@ -1,0 +1,29 @@
+
+<h2>Student List</h2>
+<p class="hint">Click a student to view details and their nested results route.</p>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Department</th>
+      <th>Marks</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (student of students; track student.id) {
+      <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.department }}</td>
+        <td>{{ student.marks }}</td>
+        <td><a class="btn small" [routerLink]="['/students', student.id]">Details</a></td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="5" class="empty">No students available.</td>
+      </tr>
+    }
+  </tbody>
+</table>

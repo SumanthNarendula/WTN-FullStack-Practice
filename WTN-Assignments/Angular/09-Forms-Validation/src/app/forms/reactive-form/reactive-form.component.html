@@ -1,0 +1,57 @@
+
+<div class="card">
+  <h2>Reactive Form</h2>
+  <p class="hint">Uses <code>FormBuilder</code>, <code>FormGroup</code>, and declarative validators.</p>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+  @if (submitted) {
+    <p class="success">
+      Submitted {{ submitted.studentName }} (ID {{ submitted.id }}) from {{ submitted.department }}.
+    </p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Name
+      <input formControlName="studentName" placeholder="Aarav Sharma" />
+      @if (form.controls['studentName'].touched && form.controls['studentName'].invalid) {
+        <small class="field-error">
+          @if (form.controls['studentName'].hasError('required')) { Name is required. }
+          @else { Name must be at least 3 characters. }
+        </small>
+      }
+    </label>
+
+    <label>
+      Email
+      <input formControlName="email" type="email" placeholder="aarav@wtn.edu" />
+      @if (form.controls['email'].touched && form.controls['email'].invalid) {
+        <small class="field-error">Enter a valid email address.</small>
+      }
+    </label>
+
+    <label>
+      Department
+      <select formControlName="department">
+        <option>CSE</option>
+        <option>ECE</option>
+        <option>IT</option>
+      </select>
+    </label>
+
+    <label>
+      Marks (0-100)
+      <input formControlName="marks" type="number" />
+      @if (form.controls['marks'].touched && form.controls['marks'].invalid) {
+        <small class="field-error">Marks must be between 0 and 100.</small>
+      }
+    </label>
+
+    <div class="actions">
+      <button class="btn" type="submit">Submit (Reactive)</button>
+      <button class="btn secondary" type="button" (click)="form.reset()">Reset</button>
+    </div>
+  </form>
+</div>

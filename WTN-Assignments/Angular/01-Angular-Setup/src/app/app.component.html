@@ -1,0 +1,17 @@
+<div class="app-shell">
+  <app-header
+    [title]="appTitle"
+    [activeSection]="activeSection"
+    (sectionSelected)="onSectionChange($event)"
+  ></app-header>
+
+  <main class="main-content">
+    @if (activeSection === 'home') {
+      <app-home (exploreStudent)="onSectionChange('student')"></app-home>
+    } @else {
+      <app-student></app-student>
+    }
+  </main>
+
+  <app-footer [author]="'WTN Full-Stack Practice'" [frameworkVersion]="'Angular 19'"></app-footer>
+</div>

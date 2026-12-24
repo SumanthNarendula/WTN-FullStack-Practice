@@ -1,0 +1,713 @@
+{
+  "info": {
+    "name": "WTN - API Gateway",
+    "description": "Routes all Student, Course, Marks, and Department calls through {{gatewayUrl}} (port 8080), plus a Direct vs Gateway comparison folder.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Gateway Routes",
+      "item": [
+        {
+          "name": "Students via Gateway",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gateway returned 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/students",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "students"
+              ]
+            },
+            "description": "Routes /api/students -> lb://student-service (8081)."
+          },
+          "response": [
+            {
+              "name": "200 OK via Gateway",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{gatewayUrl}}/api/students",
+                  "host": [
+                    "{{gatewayUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"studentName\": \"Aarav Sharma\",\n    \"department\": \"Computer Science\",\n    \"email\": \"aarav.sharma@wtn.edu\",\n    \"marks\": 92\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Students Paged via Gateway",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gateway returned 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/students/paged?page=0&size=5&sortBy=marks&direction=desc",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "paged"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "marks"
+                },
+                {
+                  "key": "direction",
+                  "value": "desc"
+                }
+              ]
+            },
+            "description": "Paginated student listing routed through API Gateway."
+          },
+          "response": [
+            {
+              "name": "200 OK - Paged",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{gatewayUrl}}/api/students/paged?page=0&size=5&sortBy=marks&direction=desc",
+                  "host": [
+                    "{{gatewayUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "paged"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "5"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "marks"
+                    },
+                    {
+                      "key": "direction",
+                      "value": "desc"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 1,\n      \"studentName\": \"Aarav Sharma\",\n      \"department\": \"Computer Science\",\n      \"email\": \"aarav.sharma@wtn.edu\",\n      \"marks\": 92\n    }\n  ],\n  \"number\": 0,\n  \"size\": 5,\n  \"totalElements\": 10,\n  \"totalPages\": 2\n}"
+            }
+          ]
+        },
+        {
+          "name": "Courses via Gateway",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gateway returned 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/courses",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses"
+              ]
+            },
+            "description": "Routes /api/courses -> lb://course-service (8082)."
+          },
+          "response": [
+            {
+              "name": "200 OK via Gateway",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{gatewayUrl}}/api/courses",
+                  "host": [
+                    "{{gatewayUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"courseCode\": \"CS401\",\n    \"courseName\": \"Full-Stack Web Engineering\",\n    \"department\": \"Computer Science\",\n    \"credits\": 4,\n    \"instructor\": \"Prof. Arvind Kumar\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Marks via Gateway",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gateway returned 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/marks/student/{{studentId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks",
+                "student",
+                "{{studentId}}"
+              ]
+            },
+            "description": "Routes /api/marks/** -> lb://marks-service (8083)."
+          },
+          "response": [
+            {
+              "name": "200 OK via Gateway",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{gatewayUrl}}/api/marks/student/{{studentId}}",
+                  "host": [
+                    "{{gatewayUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "marks",
+                    "student",
+                    "{{studentId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"studentId\": 1,\n    \"courseId\": 1,\n    \"examType\": \"FINAL\",\n    \"marksObtained\": 94,\n    \"maxMarks\": 100,\n    \"remarks\": \"Excellent project\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Departments via Gateway",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gateway returned 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/departments",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "departments"
+              ]
+            },
+            "description": "Routes /api/departments (monolith / department endpoint on port 8080)."
+          },
+          "response": [
+            {
+              "name": "200 OK - Departments",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{gatewayUrl}}/api/departments",
+                  "host": [
+                    "{{gatewayUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "departments"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"deptCode\": \"CSE\",\n    \"departmentName\": \"Computer Science\"\n  },\n  {\n    \"id\": 2,\n    \"deptCode\": \"IT\",\n    \"departmentName\": \"Information Technology\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Direct vs Gateway Comparison",
+      "item": [
+        {
+          "name": "Direct - Student Service (8081)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Direct Student Service 200', () => pm.response.to.have.status(200));",
+                  "pm.environment.set('directStudentSnapshot', JSON.stringify(pm.response.json()));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{studentServiceUrl}}/api/students/{{studentId}}",
+              "host": [
+                "{{studentServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{studentId}}"
+              ]
+            },
+            "description": "Bypasses API Gateway and calls Student Service directly on 8081."
+          },
+          "response": [
+            {
+              "name": "200 OK - Direct 8081",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{studentServiceUrl}}/api/students/{{studentId}}",
+                  "host": [
+                    "{{studentServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "{{studentId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"studentName\": \"Aarav Sharma\",\n  \"department\": \"Computer Science\",\n  \"email\": \"aarav.sharma@wtn.edu\",\n  \"marks\": 92\n}"
+            }
+          ]
+        },
+        {
+          "name": "Gateway - Student Service (8080)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gateway Student Service 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Payload matches direct response', () => {",
+                  "  const direct = pm.environment.get('directStudentSnapshot');",
+                  "  if (direct) pm.expect(pm.response.json()).to.eql(JSON.parse(direct));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/students/{{studentId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{studentId}}"
+              ]
+            },
+            "description": "Calls the same endpoint via API Gateway and compares response payload to Direct call."
+          },
+          "response": [
+            {
+              "name": "200 OK - Gateway 8080",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{gatewayUrl}}/api/students/{{studentId}}",
+                  "host": [
+                    "{{gatewayUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "{{studentId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"studentName\": \"Aarav Sharma\",\n  \"department\": \"Computer Science\",\n  \"email\": \"aarav.sharma@wtn.edu\",\n  \"marks\": 92\n}"
+            }
+          ]
+        },
+        {
+          "name": "Direct - Course Service (8082)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Direct Course Service 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{courseServiceUrl}}/api/courses/{{courseId}}",
+              "host": [
+                "{{courseServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}"
+              ]
+            },
+            "description": "Direct Course Service call for latency/payload comparison."
+          },
+          "response": [
+            {
+              "name": "200 OK - Direct 8082",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{courseServiceUrl}}/api/courses/{{courseId}}",
+                  "host": [
+                    "{{courseServiceUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "{{courseId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"courseCode\": \"CS401\",\n  \"courseName\": \"Full-Stack Web Engineering\",\n  \"department\": \"Computer Science\",\n  \"credits\": 4,\n  \"instructor\": \"Prof. Arvind Kumar\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Gateway - Course Service (8080)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gateway Course Service 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/courses/{{courseId}}",
+              "host": [
+                "{{gatewayUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}"
+              ]
+            },
+            "description": "Gateway Course Service call for latency/payload comparison."
+          },
+          "response": [
+            {
+              "name": "200 OK - Gateway 8080",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{gatewayUrl}}/api/courses/{{courseId}}",
+                  "host": [
+                    "{{gatewayUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "{{courseId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1,\n  \"courseCode\": \"CS401\",\n  \"courseName\": \"Full-Stack Web Engineering\",\n  \"department\": \"Computer Science\",\n  \"credits\": 4,\n  \"instructor\": \"Prof. Arvind Kumar\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

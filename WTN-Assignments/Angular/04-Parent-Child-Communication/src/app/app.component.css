@@ -1,0 +1,33 @@
+.topbar {
+  background: linear-gradient(135deg, #0c4a6e, #0284c7);
+  color: #ffffff;
+  padding: 1.25rem 0;
+  box-shadow: 0 4px 16px rgba(12, 74, 110, 0.2);
+}
+
+.topbar code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.topbar p {
+  margin: 0.25rem 0 0;
+  color: #e0f2fe;
+  font-size: 0.92rem;
+}
+
+.main-area {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}

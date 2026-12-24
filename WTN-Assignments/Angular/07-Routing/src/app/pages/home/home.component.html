@@ -1,0 +1,23 @@
+
+<section class="hero">
+  <h1>Angular Routing and Navigation</h1>
+  <p>
+    This exercise demonstrates static routes, route parameters, nested child routes,
+    lazy-free component wiring, and a wildcard fallback route.
+  </p>
+  <div class="actions">
+    <a class="btn" routerLink="/students">View Students</a>
+    <a class="btn secondary" routerLink="/add-student">Add a Student</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Routes in this application</h2>
+  <ul>
+    <li><code>/home</code> - landing page</li>
+    <li><code>/students</code> - student list</li>
+    <li><code>/students/:id</code> - student details with nested <code>results</code> route</li>
+    <li><code>/add-student</code> - create a student</li>
+    <li><code>**</code> - not-found fallback</li>
+  </ul>
+</section>

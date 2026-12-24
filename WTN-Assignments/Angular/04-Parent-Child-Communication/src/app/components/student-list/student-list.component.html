@@ -1,0 +1,93 @@
+<section class="summary-bar">
+  <div class="stat">
+    <span class="stat-label">Total Students</span>
+    <span class="stat-value">{{ students.length }}</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Average Marks</span>
+    <span class="stat-value">{{ averageMarks }}</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Selected Child</span>
+    <span class="stat-value">{{ selectedStudent ? selectedStudent.studentName : 'None' }}</span>
+  </div>
+  <div class="stat boost-control">
+    <label for="boostStep" class="stat-label"><code>&#64;Input() boostStep</code></label>
+    <select id="boostStep" [(ngModel)]="boostStep">
+      <option [ngValue]="2">+2</option>
+      <option [ngValue]="5">+5</option>
+      <option [ngValue]="10">+10</option>
+    </select>
+  </div>
+  <button type="button" class="btn-restore" (click)="restoreSampleStudents()">Restore List</button>
+</section>
+
+<div class="workspace-grid">
+  <section class="cards-area">
+    <div class="cards-grid">
+      @for (student of students; track student.id) {
+        <app-student-card
+          [student]="student"
+          [isSelected]="student.id === selectedStudentId"
+          [boostStep]="boostStep"
+          (studentSelected)="onStudentSelected($event)"
+          (studentEdited)="onStudentEdited($event)"
+          (studentDeleted)="onStudentDeleted($event)"
+          (marksBoosted)="onMarksBoosted($event)"
+        ></app-student-card>
+      } @empty {
+        <div class="empty-box">
+          All student cards were removed. Click <strong>Restore List</strong> to reload them.
+        </div>
+      }
+    </div>
+  </section>
+
+  <aside class="sidebar">
+    @if (editingStudent) {
+      <section class="panel edit-panel">
+        <h3>Edit Student (Parent Handler)</h3>
+        <div class="form-group">
+          <label for="editName">Name</label>
+          <input id="editName" type="text" [(ngModel)]="editingStudent.studentName" />
+        </div>
+        <div class="form-group">
+          <label for="editDept">Department</label>
+          <input id="editDept" type="text" [(ngModel)]="editingStudent.department" />
+        </div>
+        <div class="form-group">
+          <label for="editEmail">Email</label>
+          <input id="editEmail" type="email" [(ngModel)]="editingStudent.email" />
+        </div>
+        <div class="form-group">
+          <label for="editMarks">Marks</label>
+          <input id="editMarks" type="number" min="0" max="100" [(ngModel)]="editingStudent.marks" />
+        </div>
+        <div class="edit-actions">
+          <button type="button" class="btn-save" (click)="saveEditedStudent()">Save Changes</button>
+          <button type="button" class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </section>
+    }
+
+    <section class="panel log-panel">
+      <div class="log-head">
+        <h3>Parent Activity Log</h3>
+        <button type="button" class="btn-clear" (click)="clearLog()">Clear</button>
+      </div>
+      <ul class="log-list">
+        @for (entry of activityLog; track $index) {
+          <li>
+            <div class="log-meta">
+              <span class="event-tag" [class]="entry.event.toLowerCase()">{{ entry.event }}</span>
+              <span class="time">{{ entry.timestamp }}</span>
+            </div>
+            <p>{{ entry.message }}</p>
+          </li>
+        } @empty {
+          <li class="log-empty">Interact with any child card to see emitted events here.</li>
+        }
+      </ul>
+    </section>
+  </aside>
+</div>

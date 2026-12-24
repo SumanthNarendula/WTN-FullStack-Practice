@@ -1,0 +1,17 @@
+<div #previewBox class="demo-box" [class.accent]="theme === 'accent'">
+  <div class="demo-head">
+    <span class="badge">Child Component Mounted</span>
+    <span class="dim">View width: {{ viewMeasuredWidth }}</span>
+  </div>
+
+  <h3>{{ studentName }}</h3>
+  <p class="marks-line">
+    Current Marks: <strong>{{ marks }} / 100</strong> &bull;
+    CD Cycles Seen: <strong>{{ localCheckCount }}</strong>
+  </p>
+
+  <div class="projected-slot">
+    <span class="slot-label">Projected Content (<code>&lt;ng-content&gt;</code>)</span>
+    <ng-content></ng-content>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+
+<a class="back" routerLink="/students">&larr; Back to list</a>
+@if (student) {
+  <section class="card profile">
+    <h2>{{ student.name }}</h2>
+    <p><strong>ID:</strong> {{ student.id }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Department:</strong> {{ student.department }}</p>
+    <p><strong>Marks:</strong> {{ student.marks }}</p>
+    <div class="actions">
+      <a class="btn" [routerLink]="['/students', student.id, 'results']">View Results</a>
+      <button class="btn secondary" type="button" (click)="goBack()">Back</button>
+    </div>
+  </section>
+} @else {
+  <section class="card">
+    <h2>Student not found</h2>
+    <p>No student exists with ID {{ studentId }}.</p>
+  </section>
+}

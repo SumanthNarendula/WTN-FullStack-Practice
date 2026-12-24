@@ -1,0 +1,43 @@
+
+<h2 mat-dialog-title>{{ editing ? 'Edit Student' : 'Add Student' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="studentName" />
+      @if (form.controls['studentName'].touched && form.controls['studentName'].invalid) {
+        <mat-error>Name is required (min 3 characters).</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" />
+      @if (form.controls['email'].touched && form.controls['email'].invalid) {
+        <mat-error>Enter a valid email address.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Department</mat-label>
+      <mat-select formControlName="department">
+        <mat-option value="CSE">CSE</mat-option>
+        <mat-option value="ECE">ECE</mat-option>
+        <mat-option value="IT">IT</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Marks (0-100)</mat-label>
+      <input matInput formControlName="marks" type="number" />
+      @if (form.controls['marks'].touched && form.controls['marks'].invalid) {
+        <mat-error>Marks must be between 0 and 100.</mat-error>
+      }
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="submit">Save</button>
+  </mat-dialog-actions>
+</form>

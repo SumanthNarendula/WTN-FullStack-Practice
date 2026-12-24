@@ -1,0 +1,55 @@
+<section class="list-card">
+  <div class="list-head">
+    <div>
+      <h2>Students Roster</h2>
+      <p class="di-note">Uses modern <code>inject(StudentService)</code> singleton instance</p>
+    </div>
+    <span class="count">{{ students.length }} records</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Email</th>
+          <th>Marks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of students; track student.id) {
+          <tr>
+            <td>#{{ student.id }}</td>
+            <td><strong>{{ student.studentName }}</strong></td>
+            <td>{{ student.department }}</td>
+            <td class="muted">{{ student.email }}</td>
+            <td><span class="badge">{{ student.marks }}%</span></td>
+            <td class="actions-cell">
+              <button type="button" class="mini view" (click)="inspectStudent(student.id!)">View</button>
+              <button type="button" class="mini edit" (click)="editStudent(student.id!)">Edit</button>
+              <button type="button" class="mini del" (click)="deleteStudent(student)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">No students available. Use the form to add one.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (inspectedStudent) {
+    <div class="inspect-box">
+      <div>
+        <strong><code>getStudentById({{ inspectedStudent.id }})</code> Result:</strong>
+        {{ inspectedStudent.studentName }} &bull; {{ inspectedStudent.department }} &bull;
+        {{ inspectedStudent.email }} &bull; {{ inspectedStudent.marks }} / 100
+      </div>
+      <button type="button" class="close-btn" (click)="inspectedStudent = null">&times;</button>
+    </div>
+  }
+</section>

@@ -1,0 +1,7 @@
+
+:host { display: block; min-height: 100vh; }
+.spacer { flex: 1 1 auto; }
+.layout { height: calc(100vh - 64px); }
+mat-sidenav { width: 240px; }
+mat-sidenav-content { padding: 20px; }
+.active { background: #e8f0fe; font-weight: 600; }

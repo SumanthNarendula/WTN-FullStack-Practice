@@ -1,0 +1,12 @@
+
+<h3>Academic Results</h3>
+@if (student) {
+  <p>Showing results for <strong>{{ student.name }}</strong> (ID: {{ student.id }}).</p>
+  <ul>
+    <li>Java &amp; Spring Boot: 89</li>
+    <li>Database Systems: 91</li>
+    <li>Full Stack Web Development: 85</li>
+  </ul>
+} @else {
+  <p>Student not found.</p>
+}

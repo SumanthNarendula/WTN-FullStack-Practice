@@ -1,0 +1,25 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: resilience-demo
+
+demo:
+  url: ${DOWNSTREAM_URL:http://localhost:8086/api/downstream}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      downstream:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 4
+        minimumNumberOfCalls: 4
+        failureRateThreshold: 50
+        waitDurationInOpenState: 60s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+  timelimiter:
+    instances:
+      downstream:
+        timeoutDuration: 2s

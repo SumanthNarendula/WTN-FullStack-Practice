@@ -1,0 +1,17 @@
+{
+  "name": "09-node-js",
+  "version": "1.0.0",
+  "description": "Exercise 09: Node.js Core Modules, Buffers, Streams, FileSystem, and HTTP Student API Server (Zero External Dependencies)",
+  "main": "05-http-student-server.js",
+  "scripts": {
+    "demo:modules": "node 01-modules-demo.js",
+    "demo:buffers": "node 02-buffers-demo.js",
+    "demo:streams": "node 03-streams-demo.js",
+    "demo:fs": "node 04-filesystem-demo.js",
+    "start": "node 05-http-student-server.js",
+    "check": "node --check studentHelper.js && node --check 01-modules-demo.js && node --check 02-buffers-demo.js && node --check 03-streams-demo.js && node --check 04-filesystem-demo.js && node --check 05-http-student-server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

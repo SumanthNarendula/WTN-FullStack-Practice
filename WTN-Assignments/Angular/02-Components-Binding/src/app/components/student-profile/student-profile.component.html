@@ -1,0 +1,161 @@
+<section class="binding-grid">
+  <!-- Live Preview Card: Interpolation + Property Binding -->
+  <article class="card preview-card" [class.high]="isHighPerformer">
+    <div class="card-tag">Interpolation {{ '{{ }}' }} &amp; Property Binding [src] / [class.high]</div>
+
+    <div class="profile-header">
+      <img
+        class="avatar"
+        [src]="currentAvatarUrl"
+        [alt]="studentName + ' profile avatar'"
+        width="88"
+        height="88"
+      />
+      <div>
+        <h2>{{ studentName || 'Unnamed Student' }}</h2>
+        <p class="subtitle">{{ department || 'Department not set' }}</p>
+        <p class="email">{{ email || 'No email provided' }}</p>
+      </div>
+    </div>
+
+    <p class="bio-text">{{ bio }}</p>
+
+    <div class="score-panel" [class.high]="isHighPerformer">
+      <div>
+        <span class="score-label">Current Marks</span>
+        <div class="score-value">{{ marks }} / 100</div>
+      </div>
+      <div class="score-meta">
+        <span class="status-badge" [class.high]="isHighPerformer">{{ gradeStatus }}</span>
+        <small>
+          {{ isHighPerformer ? 'High performer class active' : 'Reach 85+ to trigger [class.high]' }}
+        </small>
+      </div>
+    </div>
+
+    <div class="meter-track" role="progressbar" [attr.aria-valuenow]="marks" aria-valuemin="0" aria-valuemax="100">
+      <div class="meter-fill" [style.width.%]="marks" [class.high]="isHighPerformer"></div>
+    </div>
+
+    <div class="button-row">
+      <button type="button" class="btn secondary" (click)="cycleAvatar()">Change Avatar</button>
+      <button type="button" class="btn secondary" [disabled]="isEditingLocked" (click)="adjustMarks(-5)">
+        -5 Marks
+      </button>
+      <button type="button" class="btn primary" [disabled]="isEditingLocked" (click)="adjustMarks(5)">
+        +5 Marks
+      </button>
+      <button type="button" class="btn outline" (click)="toggleLock()">
+        {{ isEditingLocked ? 'Unlock Editing' : 'Lock Editing' }}
+      </button>
+    </div>
+
+    <div class="event-status">
+      <strong>Last Event (#{{ interactionCount }}):</strong> {{ lastEventMessage }}
+    </div>
+  </article>
+
+  <!-- Editor Card: Two-Way Binding -->
+  <article class="card editor-card">
+    <div class="card-tag">Two-Way Binding [(ngModel)] &amp; Property Binding [disabled]</div>
+    <h3>Edit Student Profile Live</h3>
+
+    <div class="form-group">
+      <label for="studentName">Student Name</label>
+      <input
+        id="studentName"
+        type="text"
+        [(ngModel)]="studentName"
+        [disabled]="isEditingLocked"
+        placeholder="Enter full name"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="department">Department</label>
+      <select id="department" [(ngModel)]="department" [disabled]="isEditingLocked">
+        <option value="Computer Science">Computer Science</option>
+        <option value="Information Technology">Information Technology</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Mechanical">Mechanical</option>
+        <option value="Civil">Civil</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input
+        id="email"
+        type="email"
+        [(ngModel)]="email"
+        [disabled]="isEditingLocked"
+        placeholder="student&#64;university.edu"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="marks">Marks ({{ marks }})</label>
+      <input
+        id="marks"
+        type="range"
+        min="0"
+        max="100"
+        [(ngModel)]="marks"
+        [disabled]="isEditingLocked"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="bio">Short Bio</label>
+      <textarea
+        id="bio"
+        rows="3"
+        [(ngModel)]="bio"
+        [disabled]="isEditingLocked"
+        placeholder="Write a short bio"
+      ></textarea>
+    </div>
+
+    <button type="button" class="btn danger-outline" (click)="resetProfile()">Reset Defaults</button>
+  </article>
+</section>
+
+<!-- Event Binding Panel: (input) and (keyup.enter) -->
+<section class="card notes-card">
+  <div class="card-tag">Event Binding (input), (keyup.enter) &amp; (click)</div>
+  <h3>Quick Activity Notes</h3>
+  <p class="notes-help">
+    Type a note below to observe live <code>(input)</code> binding, then press <strong>Enter</strong> to
+    trigger <code>(keyup.enter)</code>.
+  </p>
+
+  <div class="note-input-row">
+    <input
+      type="text"
+      [value]="liveNoteDraft"
+      (input)="onNoteInput($event)"
+      (keyup.enter)="addNoteOnEnter()"
+      placeholder="Type a note and press Enter..."
+    />
+    <button type="button" class="btn primary" [disabled]="!liveNoteDraft.trim()" (click)="addNoteOnEnter()">
+      Add Note
+    </button>
+  </div>
+
+  <p class="draft-preview">
+    Live draft mirror: <strong>{{ liveNoteDraft || '(empty)' }}</strong>
+  </p>
+
+  <ul class="notes-list">
+    @for (note of notes; track $index) {
+      <li>
+        <span>{{ note }}</span>
+        <button type="button" class="remove-btn" (click)="removeNote($index)" aria-label="Remove note">
+          &times;
+        </button>
+      </li>
+    } @empty {
+      <li class="empty-note">No notes yet. Type above and press Enter to add one.</li>
+    }
+  </ul>
+</section>

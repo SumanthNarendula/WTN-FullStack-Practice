@@ -1,0 +1,46 @@
+<section class="hero-card">
+  <div>
+    <span class="pill">Angular 19 &bull; Standalone Bootstrap</span>
+    <h2>Welcome to Your First Angular Workspace</h2>
+    <p>
+      This exercise demonstrates how an Angular 19 project is organized and how reusable standalone
+      components (<code>HeaderComponent</code>, <code>HomeComponent</code>,
+      <code>StudentComponent</code>, and <code>FooterComponent</code>) are composed inside
+      <code>AppComponent</code>.
+    </p>
+    <button type="button" class="cta-btn" (click)="openStudentSection()">
+      View Student Component &rarr;
+    </button>
+  </div>
+</section>
+
+<section class="grid-section">
+  <article class="card">
+    <h3>Project Structure Walkthrough</h3>
+    <ul class="structure-list">
+      @for (item of projectStructure; track item.path) {
+        <li>
+          <code>{{ item.path }}</code>
+          <span>{{ item.role }}</span>
+        </li>
+      }
+    </ul>
+  </article>
+
+  <article class="card">
+    <h3>Essential Angular CLI Commands</h3>
+    <p class="card-intro">Run these commands in a terminal on a machine with Node.js and internet access:</p>
+    <div class="code-box">
+      @for (cmd of cliCommands; track cmd) {
+        <div class="code-line">
+          <span class="prompt">$</span>
+          <span>{{ cmd }}</span>
+        </div>
+      }
+    </div>
+    <div class="tip-box">
+      <strong>Bootstrap Flow:</strong> <code>index.html</code> &rarr; <code>main.ts</code> &rarr;
+      <code>bootstrapApplication(AppComponent, appConfig)</code> &rarr; child components render.
+    </div>
+  </article>
+</section>

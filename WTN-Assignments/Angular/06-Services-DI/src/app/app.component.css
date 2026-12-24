@@ -1,0 +1,57 @@
+.topbar {
+  background: linear-gradient(135deg, #134e4a, #0f766e);
+  color: #ffffff;
+  padding: 1.25rem 0;
+  box-shadow: 0 4px 16px rgba(19, 78, 74, 0.2);
+}
+
+.topbar code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.topbar p {
+  margin: 0.25rem 0 0;
+  color: #ccfbf1;
+  font-size: 0.92rem;
+}
+
+.main-area {
+  padding-top: 1.25rem;
+  padding-bottom: 3rem;
+}
+
+.notice-bar {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  color: #115e59;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}

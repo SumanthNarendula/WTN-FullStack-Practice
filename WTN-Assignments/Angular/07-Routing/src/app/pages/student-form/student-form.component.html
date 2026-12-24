@@ -1,0 +1,38 @@
+
+<h2>Add Student</h2>
+@if (saved) {
+  <p class="success">Student saved. Redirecting to the list...</p>
+}
+@if (errors.length > 0) {
+  <ul class="errors">
+    @for (error of errors; track $index) {
+      <li>{{ error }}</li>
+    }
+  </ul>
+}
+<form (ngSubmit)="submit()">
+  <label>
+    Name
+    <input name="name" [(ngModel)]="model.name" required />
+  </label>
+  <label>
+    Email
+    <input name="email" type="email" [(ngModel)]="model.email" required />
+  </label>
+  <label>
+    Department
+    <select name="department" [(ngModel)]="model.department">
+      <option>CSE</option>
+      <option>ECE</option>
+      <option>IT</option>
+    </select>
+  </label>
+  <label>
+    Marks (0-100)
+    <input name="marks" type="number" [(ngModel)]="model.marks" min="0" max="100" />
+  </label>
+  <div class="actions">
+    <button class="btn" type="submit">Save Student</button>
+    <a class="btn secondary" routerLink="/students">Cancel</a>
+  </div>
+</form>

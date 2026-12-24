@@ -1,0 +1,33 @@
+<article class="student-card" [class.selected]="isSelected">
+  <div class="card-head">
+    <div>
+      <h3>{{ student.studentName }}</h3>
+      <p class="dept">{{ student.department }}</p>
+    </div>
+    <span class="id-pill">#{{ student.id }}</span>
+  </div>
+
+  <p class="email">{{ student.email }}</p>
+
+  <div class="marks-row">
+    <span class="marks">{{ student.marks }} / 100</span>
+    <span class="grade-badge" [class.top]="student.marks >= 85" [class.low]="student.marks < 50">
+      {{ badgeLabel }}
+    </span>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" [style.width.%]="student.marks"></div>
+  </div>
+
+  <div class="card-actions">
+    <button type="button" class="btn select" (click)="onSelect()">
+      {{ isSelected ? 'Selected' : 'Select' }}
+    </button>
+    <button type="button" class="btn boost" [disabled]="student.marks >= 100" (click)="onBoost()">
+      +{{ boostStep }} Marks
+    </button>
+    <button type="button" class="btn edit" (click)="onEdit()">Edit</button>
+    <button type="button" class="btn delete" (click)="onDelete()">Delete</button>
+  </div>
+</article>

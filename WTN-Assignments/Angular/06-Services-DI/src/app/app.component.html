@@ -1,0 +1,20 @@
+<header class="topbar">
+  <div class="container">
+    <h1>{{ title }}</h1>
+    <p>Exercise 06 &bull; <code>&#64;Injectable(providedIn: 'root')</code> Singleton Service with <code>inject()</code> &amp; Constructor DI</p>
+  </div>
+</header>
+
+<main class="container main-area">
+  <div class="notice-bar">{{ lastNotice }}</div>
+
+  <app-student-stats></app-student-stats>
+
+  <div class="workspace">
+    <app-student-form (dataChanged)="onDataChanged($event)"></app-student-form>
+    <app-student-list
+      (editRequested)="onEditRequested($event)"
+      (dataChanged)="onDataChanged($event)"
+    ></app-student-list>
+  </div>
+</main>

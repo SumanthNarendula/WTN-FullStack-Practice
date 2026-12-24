@@ -1,0 +1,80 @@
+
+<div class="card">
+  <h2>Template-Driven Form</h2>
+  <p class="hint">Uses <code>ngForm</code>, <code>ngModel</code>, and built-in validators.</p>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+  @if (submitted) {
+    <p class="success">
+      Submitted {{ submitted.studentName }} (ID {{ submitted.id }}) from {{ submitted.department }}.
+    </p>
+  }
+
+  <form #studentForm="ngForm" (ngSubmit)="submit(studentForm)">
+    <label>
+      Name
+      <input
+        name="studentName"
+        [(ngModel)]="model.studentName"
+        #nameControl="ngModel"
+        required
+        minlength="3"
+        placeholder="Aarav Sharma"
+      />
+      @if (nameControl.touched && nameControl.invalid) {
+        <small class="field-error">
+          @if (nameControl.hasError('required')) { Name is required. }
+          @else { Name must be at least 3 characters. }
+        </small>
+      }
+    </label>
+
+    <label>
+      Email
+      <input
+        name="email"
+        type="email"
+        [(ngModel)]="model.email"
+        #emailControl="ngModel"
+        required
+        email
+        placeholder="aarav@wtn.edu"
+      />
+      @if (emailControl.touched && emailControl.invalid) {
+        <small class="field-error">Enter a valid email address.</small>
+      }
+    </label>
+
+    <label>
+      Department
+      <select name="department" [(ngModel)]="model.department">
+        <option>CSE</option>
+        <option>ECE</option>
+        <option>IT</option>
+      </select>
+    </label>
+
+    <label>
+      Marks (0-100)
+      <input
+        name="marks"
+        type="number"
+        [(ngModel)]="model.marks"
+        #marksControl="ngModel"
+        required
+        min="0"
+        max="100"
+      />
+      @if (marksControl.touched && marksControl.invalid) {
+        <small class="field-error">Marks must be a number between 0 and 100.</small>
+      }
+    </label>
+
+    <div class="actions">
+      <button class="btn" type="submit">Submit (Template-Driven)</button>
+      <button class="btn secondary" type="button" (click)="studentForm.resetForm()">Reset</button>
+    </div>
+  </form>
+</div>

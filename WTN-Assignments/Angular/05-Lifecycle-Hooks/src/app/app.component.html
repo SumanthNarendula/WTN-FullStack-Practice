@@ -1,0 +1,79 @@
+<header class="topbar">
+  <div class="container">
+    <h1>{{ title }}</h1>
+    <p>Exercise 05 &bull; All 8 Lifecycle Hooks with <code>&lt;ng-content&gt;</code>, <code>&#64;ViewChild</code>, Console &amp; Visual Log</p>
+  </div>
+</header>
+
+<main class="container main-area">
+  <section class="hook-chips">
+    @for (hook of allHooks; track hook) {
+      <span class="chip">{{ hook }}</span>
+    }
+  </section>
+
+  <div class="layout-grid">
+    <section class="card">
+      <h2>Parent Controller</h2>
+      <div class="controls">
+        <button type="button" class="btn primary" (click)="toggleMount()">
+          {{ isMounted ? 'Destroy Child (ngOnDestroy)' : 'Mount Child (ngOnInit)' }}
+        </button>
+        <button type="button" class="btn secondary" [disabled]="!isMounted" (click)="triggerInputChange()">
+          Change &#64;Input() Values
+        </button>
+        <button type="button" class="btn outline" [disabled]="!isMounted" (click)="toggleTheme()">
+          Toggle Theme ({{ theme }})
+        </button>
+        <button type="button" class="btn outline" [disabled]="!isMounted" (click)="updateProjectedContent()">
+          Update Projected Content
+        </button>
+      </div>
+
+      <div class="input-row">
+        <div class="form-group">
+          <label for="nameInput">Student Name</label>
+          <input id="nameInput" type="text" [(ngModel)]="studentName" [disabled]="!isMounted" />
+        </div>
+        <div class="form-group">
+          <label for="marksInput">Marks</label>
+          <input id="marksInput" type="number" min="0" max="100" [(ngModel)]="marks" [disabled]="!isMounted" />
+        </div>
+      </div>
+
+      <div class="stage">
+        @if (isMounted) {
+          <app-lifecycle-demo
+            [studentName]="studentName"
+            [marks]="marks"
+            [theme]="theme"
+            (hookTriggered)="onHookTriggered($event)"
+          >
+            <p #projectedNote class="projected-text">{{ projectedMessage }}</p>
+          </app-lifecycle-demo>
+        } @else {
+          <div class="destroyed-state">
+            Child component is currently unmounted. Click <strong>Mount Child</strong> to recreate it
+            and observe the creation lifecycle sequence.
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="card log-card">
+      <div class="log-header">
+        <div>
+          <h2>Visual Lifecycle Log</h2>
+          <p class="log-sub">
+            Total hooks captured: <strong #totalCountEl>0</strong> (also printed to browser console)
+          </p>
+        </div>
+        <button type="button" class="btn small" (click)="clearLogs()">Clear Log</button>
+      </div>
+
+      <ul #logListEl class="log-list">
+        <li class="empty-log">Waiting for lifecycle hook events...</li>
+      </ul>
+    </section>
+  </div>
+</main>

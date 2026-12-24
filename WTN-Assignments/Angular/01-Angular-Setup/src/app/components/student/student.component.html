@@ -1,0 +1,38 @@
+<section class="student-section">
+  <div class="featured-card">
+    <span class="label">Featured Student Component</span>
+    <h2>{{ featuredStudent.studentName }}</h2>
+    <p class="dept">{{ featuredStudent.department }} &bull; ID #{{ featuredStudent.id }}</p>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="meta-key">Email</span>
+        <span class="meta-value">{{ featuredStudent.email }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Marks</span>
+        <span class="meta-value">{{ featuredStudent.marks }} / 100</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-key">Standing</span>
+        <span class="meta-value badge">{{ getPerformanceLabel(featuredStudent.marks) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="roster-card">
+    <h3>Sample Cohort Rendered by <code>StudentComponent</code></h3>
+    <div class="roster-grid">
+      @for (student of highlights; track student.id) {
+        <article class="mini-card">
+          <div class="mini-header">
+            <strong>{{ student.studentName }}</strong>
+            <span class="score">{{ student.marks }}%</span>
+          </div>
+          <p>{{ student.department }}</p>
+          <small>{{ student.email }}</small>
+        </article>
+      }
+    </div>
+  </div>
+</section>

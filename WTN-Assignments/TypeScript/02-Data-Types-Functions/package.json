@@ -1,0 +1,21 @@
+{
+  "name": "wtn-ts-02-data-types-functions",
+  "version": "1.0.0",
+  "description": "TypeScript Exercise 02: Data types, enums, tuples, unions, functions, loops, and array operations",
+  "type": "module",
+  "main": "dist/studentArrays.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/studentArrays.js",
+    "dev:types": "node --experimental-transform-types src/dataTypes.ts",
+    "dev:functions": "node --experimental-strip-types src/functions.ts",
+    "dev:arrays": "node --experimental-strip-types src/studentArrays.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["typescript", "wtn", "datatypes", "functions", "arrays"],
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "@types/node": "^22.10.0"
+  }
+}
